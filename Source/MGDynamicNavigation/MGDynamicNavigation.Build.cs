@@ -38,11 +38,15 @@ public class MGDynamicNavigation : ModuleRules
 				"CoreUObject",
 				"Engine",
 				"Slate",
-				"SlateCore", 
-				"UnrealEd"
-				// ... add private dependencies that you statically link with here ...	
+				"SlateCore"
+				// ... add private dependencies that you statically link with here ...
 			}
 			);
+
+		if (Target.bBuildEditor)
+		{
+			PrivateDependencyModuleNames.Add("UnrealEd");
+		}
 		
 		
 		DynamicallyLoadedModuleNames.AddRange(
